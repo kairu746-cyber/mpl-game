@@ -2117,7 +2117,7 @@ function cframe(dt){
   u.sw=Math.max(0,(u.sw||0)-dt);u.mvg=Math.max(0,(u.mvg||0)-dt);
   if(u.k=='h'){u.c=u.c.map(c=>Math.max(0,c-dt));if(u.rc>0)u.rc-=dt;u.st=Math.max(0,(u.st||0)-dt)}
   if(u===P){const x=inX(),y=inY(),m=D(x,y);if(m>.1&&!(u.st>0)){const n=Math.min(1,m),s=u.spd*n*(u.sl>0?.45:1);u.fx=x/m;u.fy=y/m;u.mvg=.15;u.rc=0;u.x=cl(u.x+x/m*s*dt,3,117);u.y=cl(u.y+y/m*s*dt,3,117)}
-   if(u.sx!=null){const dx=u.sx-u.x,dy=u.sy-u.y,e=D(dx,dy),k=e>2.5?Math.min(1,dt*8):Math.min(1,dt*.8);u.x+=dx*k;u.y+=dy*k}}
+   if(u.sx!=null){const dx=u.sx-u.x,dy=u.sy-u.y,e=D(dx,dy),mv=m>.1&&!(u.st>0),k=mv?(e>5?Math.min(1,dt*6):Math.min(1,dt*.25)):Math.min(1,dt*5);u.x+=dx*k;u.y+=dy*k}}
   else if(u.tx!=null){const dx=u.tx-u.x,dy=u.ty-u.y;if(dx*dx+dy*dy>.0009)u.mvg=.15;const k=Math.min(1,dt*10);u.x+=dx*k;u.y+=dy*k}}}
 const tk0=tick;tick=function(dt){if(Z.cl)cframe(dt);return tk0.apply(this,arguments)};
 function inX(){return(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0)+js.x}
